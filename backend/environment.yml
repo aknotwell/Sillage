@@ -1,0 +1,16 @@
+name: sillage
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pandas
+  - sqlalchemy
+  - psycopg2
+  - pydantic
+  - uvicorn
+  - pip
+  - pip:
+    - fastapi
+    - kagglehub
+    - python-dotenv 
