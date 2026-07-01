@@ -99,6 +99,9 @@ def load_fra_perfumes(filename,data_dir,engine):
                 """))
                 log.info("Deleting old data")
                 conn.execute(db.text(f"DELETE FROM {table_name};"))
+                # Adding index for autocomplete: 
+                conn.execute(db.text(f"CREATE INDEX IF NOT EXISTS idx_perfumes_name ON {table_name}(name);"))
+                
                 log.info(f"Writing {len(df)} rows to table '{table_name}'.")
                 df_to_write = df.drop(columns=['id'], errors='ignore')
                 df_to_write.to_sql(table_name, con=conn, if_exists="append", index=False)            
