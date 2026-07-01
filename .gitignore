@@ -218,4 +218,5 @@ __marimo__/
 .streamlit/secrets.toml
 
 # database
-backend/data/data.db
+backend/data/data.dbstop
+.ext90
